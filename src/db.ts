@@ -18,14 +18,14 @@ export type Note = ListNoteItem & {
 const dbSeedSchema = `
     CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY,
-        email TEXT UNIQUE NOT NULL,
-        password_hash TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL
     ) STRICT;
 
     CREATE TABLE IF NOT EXISTS sessions (
         token_hash TEXT PRIMARY KEY,
         user_id INTEGER NOT NULL REFERENCES users (id),
-        expires INTEGER NOT NULL,
+        expires INTEGER NOT NULL
     ) STRICT;
 
     CREATE TABLE IF NOT EXISTS notes (
@@ -33,7 +33,7 @@ const dbSeedSchema = `
         user_id INTEGER NOT NULL REFERENCES users (id),
         title TEXT NOT NULL,
         text TEXT NOT NULL,
-        changed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        changed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) STRICT;
 `;
 
