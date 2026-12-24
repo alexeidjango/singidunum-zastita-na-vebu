@@ -1,0 +1,15 @@
+{
+  "name": "safe-notes",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Protected web-service for personal notes (Alexey Melnikov, 2023203407)",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.ts",
+    "dev": "node --env-file=.env --watch src/server.ts",
+    "test": "tsc --noEmit"
+  }
+}
