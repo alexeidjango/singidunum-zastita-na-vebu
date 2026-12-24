@@ -1,6 +1,7 @@
 import { readConfig } from "./config.ts";
 import { join } from "node:path";
 import { getStorage } from "./db.ts";
+import { createApplication } from "./application.ts";
 
 const HOST = "127.0.0.1";
 
