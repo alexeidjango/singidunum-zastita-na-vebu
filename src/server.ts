@@ -1,19 +1,25 @@
-import { readConfig } from "./config.ts";
+import { readAppSettings } from "./config.ts";
 import { join } from "node:path";
 import { getStorage } from "./db.ts";
 import { createApplication } from "./application.ts";
 
 const HOST = "127.0.0.1";
 
-const config = readConfig();
+const settings = readAppSettings();
 const storage = getStorage(join(import.meta.dirname, "..", "notes.sqlite"));
 
-const server = createApplication(config, storage).listen(config.port, HOST);
+const server = createApplication(settings, storage).listen(settings.port, HOST);
+
+server.on("listening", () => {
+  console.log(
+    `Notes application: listening on http://${HOST}:${settings.port}`,
+  );
+});
 
 server.on("error", (error: NodeJS.ErrnoException) => {
   console.error(
     error.code === "EADDRINUSE"
-      ? `Port ${config.port} is busy.`
+      ? `Port ${settings.port} is busy.`
       : error.message,
   );
   process.exit(1);

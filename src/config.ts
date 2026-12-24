@@ -12,7 +12,7 @@ const getConfigVariable = (name: string): string => {
   return value;
 };
 
-export const readConfig = (): AppSettings => {
+export const readAppSettings = (): AppSettings => {
   const port = Number(getConfigVariable("PORT"));
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error("Port must be a positive integer from 1 to 65535.");
