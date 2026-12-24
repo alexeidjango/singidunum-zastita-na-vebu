@@ -6,6 +6,7 @@ export const denyOtherOrigin =
   (req, res, next) => {
     const origin = req.get("Origin");
     if (origin !== undefined && origin !== allowed) {
+      // will pass with an empty origin
       res.status(403).json({ error: "Origin not allowed." });
       return;
     }
@@ -19,7 +20,7 @@ export const corsPolicy = (allowed: string): RequestHandler =>
     allowedHeaders: ["Authorization", "Content-Type"],
   });
 
-export const originRequired =
+export const mandatoryOrigin =
   (allowed: string): RequestHandler =>
   (req, res, next) => {
     if (req.get("Origin") !== allowed) {
