@@ -5,6 +5,7 @@ import type { AppSettings } from "./config.ts";
 import { securityHeaders } from "./headers.ts";
 import { corsPolicy, denyOtherOrigin } from "./origins.ts";
 import type { Storage } from "./db.ts";
+import { routesAccount } from "./account.ts";
 
 const PUBLIC = join(import.meta.dirname, "..", "public");
 
@@ -44,6 +45,8 @@ export const createApplication = (settings: AppSettings, storage: Storage) => {
     res.set("Cache-Control", "no-store");
     next();
   });
+
+  app.use("/api/account", routesAccount(settings, storage));
 
   app.use(express.static(PUBLIC));
   app.use((_req, res) => {
