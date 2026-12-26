@@ -10,7 +10,7 @@ import { randomBytes } from "node:crypto";
 import { makeAccessToken, makeTokenHash, newRefreshToken } from "./tokens.ts";
 import { mandatoryOrigin } from "./origins.ts";
 
-const BCRYPT_WEIGHT = 12;
+const BCRYPT_SALT_LENGTH = 12;
 const SESSION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 const TOKEN_COOKIE_NAME = "refresh_token";
 
@@ -24,7 +24,7 @@ export const routesAccount = (
   storage: Storage,
 ): Router => {
   const routes = Router();
-  routes.use(cookieParser());
+  routes.use(cookieParser()); // no options, no decode
 
   const cookieOptions: CookieOptions = {
     httpOnly: true,
@@ -35,7 +35,7 @@ export const routesAccount = (
 
   routes.post("/register", ...registrationRules, async (req, res) => {
     const { email, password } = matchedData<AuthData>(req);
-    const hash = await bcrypt.hash(password, BCRYPT_WEIGHT);
+    const hash = await bcrypt.hash(password, BCRYPT_SALT_LENGTH);
     if (!storage.addUser(email, hash)) {
       res
         .status(409)
@@ -56,7 +56,7 @@ export const routesAccount = (
 
   const fakeHash = bcrypt.hashSync(
     randomBytes(16).toString("hex"),
-    BCRYPT_WEIGHT,
+    BCRYPT_SALT_LENGTH,
   );
 
   routes.post("/login", loginLimits, ...loginRules, async (req, res) => {

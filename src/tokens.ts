@@ -31,7 +31,7 @@ export const newRefreshToken = (): string =>
 export const makeTokenHash = (token: string): string =>
   createHash("sha256").update(token).digest("hex");
 
-export const requestLogin =
+export const loginRequired =
   (secret: string): RequestHandler =>
   (req, res, next) => {
     const [scheme, token] = (req.get("Authorization") ?? "").split(" ");
