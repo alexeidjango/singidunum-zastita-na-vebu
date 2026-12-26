@@ -6,6 +6,7 @@ import { securityHeaders } from "./headers.ts";
 import { corsPolicy, denyOtherOrigin } from "./origins.ts";
 import type { Storage } from "./db.ts";
 import { routesAccount } from "./account.ts";
+import { routesNotes } from "./notes.ts";
 
 const PUBLIC = join(import.meta.dirname, "..", "public");
 
@@ -47,6 +48,7 @@ export const createApplication = (settings: AppSettings, storage: Storage) => {
   });
 
   app.use("/api/account", routesAccount(settings, storage));
+  app.use("/api/notes", routesNotes(settings.jwtSecret, storage));
 
   app.use(express.static(PUBLIC));
   app.use((_req, res) => {
