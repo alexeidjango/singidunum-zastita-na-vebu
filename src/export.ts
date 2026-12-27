@@ -1,11 +1,11 @@
 import type { Note } from "./db.ts";
 
 const REPLACEMENTS: Record<string, string> = {
-  "&": "&apmp;",
+  "&": "&amp;",
   "<": "&lt;",
   ">": "&gt;",
   '"': "&quot;",
-  "'": "&#39",
+  "'": "&#39;",
 };
 
 // AM: lame as it is; I'd definitely use a 3rd party, well-established escaper

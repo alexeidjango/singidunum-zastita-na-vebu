@@ -60,7 +60,7 @@ export const loginRules: RequestHandler[] = [
     .isString()
     .bail()
     .trim()
-    .isEmpty(),
+    .notEmpty(),
   notifyErrors,
 ];
 

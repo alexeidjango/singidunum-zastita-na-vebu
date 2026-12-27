@@ -58,7 +58,7 @@ export const getStorage = (path: string) => {
         .get(email) as User | undefined;
     },
     addSesssion: (tokenHash: string, userId: number, expires: number) => {
-      db.prepare("DELETE FROM sessions WHERE expires_at <= ?").run(Date.now());
+      db.prepare("DELETE FROM sessions WHERE expires <= ?").run(Date.now());
       db.prepare(
         "INSERT INTO sessions (token_hash, user_id, expires) VALUES (?, ?, ?)",
       ).run(tokenHash, userId, expires);
@@ -66,7 +66,7 @@ export const getStorage = (path: string) => {
     getSessionUserId: (tokenHash: string): number | undefined => {
       const row = db
         .prepare(
-          "SELECT user_id FROM sessions WHERE token_hast = ? and expires > ?",
+          "SELECT user_id FROM sessions WHERE token_hash = ? and expires > ?",
         )
         .get(tokenHash, Date.now()) as { user_id: number } | undefined;
       return row?.user_id;
