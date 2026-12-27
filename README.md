@@ -18,7 +18,7 @@ Node.js 26 ili noviji. Baza je SQLite, ugrađena u Node.js (`node:sqlite`).
 
 ## Podešavanje
 
-U korenu projekta treba da postoji fajl `.env`:
+U korenu projekta treba da postoji fajl `.env` (primer je u `.env.example`):
 
 ```
 PORT=3000
