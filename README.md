@@ -7,6 +7,11 @@ preuzima kao HTML.
 Projekat za Kolokvijum 2 iz predmeta Zaštita na vebu, Univerzitet Singidunum, 2026.
 Autor: Alexey Melnikov, 2023203407
 
+## Prezentacija i snimak
+
+- [Prezentacija (PDF)](docs/ZNV-K2-prezentacija.pdf)
+- [Snimak rada aplikacije (MP4)](docs/ZNV-K2-snimak.mp4), 5:48
+
 ## Šta je potrebno
 
 Node.js 26 ili noviji. Baza je SQLite, ugrađena u Node.js (`node:sqlite`).
