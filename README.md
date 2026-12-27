@@ -12,6 +12,12 @@ Autor: Alexey Melnikov, 2023203407
 - [Prezentacija (PDF)](docs/ZNV-K2-prezentacija.pdf)
 - [Snimak rada aplikacije (MP4)](docs/ZNV-K2-snimak.mp4), 5:48
 
+
+
+https://github.com/user-attachments/assets/45025187-f492-42da-869b-4fdb7432d169
+
+
+
 ## Šta je potrebno
 
 Node.js 26 ili noviji. Baza je SQLite, ugrađena u Node.js (`node:sqlite`).
