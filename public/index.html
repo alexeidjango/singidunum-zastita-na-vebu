@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Safe Notes</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/client.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Safe Notes</h1>
+      <button id="logout" type="button" hidden>Log out</button>
+    </header>
+
+    <p id="message" role="status"></p>
+
+    <main id="account" hidden>
+      <form id="login" method="post">
+        <h2>Log in</h2>
+        <label>
+          Email
+          <input name="email" type="email" autocomplete="username" required />
+        </label>
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <button>Log in</button>
+      </form>
+
+      <form id="registration" method="post">
+        <h2>New account</h2>
+        <label>
+          Email
+          <input name="email" type="email" autocomplete="username" required />
+        </label>
+        <label>
+          Password (at least 10 characters)
+          <input
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="10"
+            required
+          />
+        </label>
+        <button>Create account</button>
+      </form>
+    </main>
+
+    <main id="notes" hidden>
+      <form id="note" method="post">
+        <h2 id="note-heading">New note</h2>
+        <label>
+          Title
+          <input name="title" maxlength="100" required />
+        </label>
+        <label>
+          Text
+          <textarea name="text" rows="8" maxlength="2000" required></textarea>
+        </label>
+        <button>Save</button>
+        <span id="note-actions" hidden>
+          <button id="download" type="button">Download as HTML</button>
+          <button id="delete" type="button">Delete</button>
+          <button id="close" type="button">Close</button>
+        </span>
+      </form>
+
+      <section>
+        <h2>My notes</h2>
+        <ul id="note-list"></ul>
+      </section>
+    </main>
+  </body>
+</html>
